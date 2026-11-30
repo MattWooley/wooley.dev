@@ -3,17 +3,18 @@ import Base from '../../layouts/Base.astro';
 import { profile } from '../../data/profile';
 ---
 
-<Base title="WooKeys Privacy Policy" og="home" description="WooKeys collects no data. Nothing you type leaves your iPhone.">
+<Base title="WooKeys Privacy Policy" og="home" description="WooKeys collects no data. What you type stays on your iPhone.">
   <article class="container section prose">
     <h1>WooKeys Privacy Policy</h1>
-    <p><em>Last updated November 23, 2026</em></p>
-    <p>WooKeys is a keyboard for iPhone. It does not collect, upload, sell or share any of your data.</p>
+    <p><em>Last updated November 30, 2026</em></p>
+    <p>WooKeys is a keyboard for iPhone. It does not collect, upload, sell or share any of your data. It has no accounts, no analytics, no advertising, no tracking and no third-party SDKs, and nothing you type is ever sent to us.</p>
     <ul>
-      <li><strong>No data leaves your device.</strong> WooKeys makes no network connections. It has no analytics, no advertising and no third-party SDKs.</li>
       <li><strong>What you type stays on your iPhone.</strong> To learn your words and improve suggestions, WooKeys keeps a list of words you use and your settings on your device, shared only between the WooKeys app and the WooKeys keyboard.</li>
-      <li><strong>Why Allow Full Access.</strong> iOS requires it for the keyboard to read the settings you choose in the app, show a paste button for things you just copied and play key haptics. WooKeys never uses it to send anything anywhere.</li>
-      <li><strong>Diagnostics.</strong> The app can build a troubleshooting report. It is only copied to your clipboard when you tap the button, and you decide whether to share it.</li>
-      <li><strong>GIF button.</strong> It opens the Giphy app if you have it installed. WooKeys sends nothing to Giphy.</li>
+      <li><strong>Clipboard history.</strong> When the keyboard previews or pastes something you copied, it keeps it in a short list of recent copies (five unless you change it) so you can paste it again. The list stays on your iPhone. Anything a password manager copies is never kept.</li>
+      <li><strong>Verification codes.</strong> If you add the Save Verification Code automation, Shortcuts on your iPhone hands each text you receive to the WooKeys app. WooKeys picks out the code and keeps only the code, who sent it and when, on your iPhone, for five minutes. The rest of the message is not stored.</li>
+      <li><strong>Tune.</strong> The wand fixes the text you choose. By default it uses Apple Intelligence on your iPhone, so the text never leaves it. If you switch Tune to &ldquo;My server&rdquo; and enter a server address, it sends the text you tune to that address, only when you tap the wand. That server is one you run yourself; we never receive the text. This is the only network connection WooKeys makes.</li>
+      <li><strong>Why Allow Full Access.</strong> iOS requires it for the keyboard to read the settings you choose in the app, play key haptics, show and keep what you copy, show your verification codes and reach a Tune server you set up. WooKeys never uses it to send anything anywhere else.</li>
+      <li><strong>Diagnostics.</strong> The app can build a troubleshooting report: your device, your settings and what the keyboard recently reported, never what you typed. It is only copied to your clipboard when you tap the button, and you decide whether to share it.</li>
     </ul>
     <p>Deleting WooKeys removes all of its data from your device.</p>
     <p>Questions: <a href={`mailto:${profile.email}`}>{profile.email}</a> · <a href="/wookeys/support/">Support</a></p>

@@ -9,11 +9,19 @@ import { profile } from '../../data/profile';
     <h2>Set up the keyboard</h2>
     <ol>
       <li>Open Settings → General → Keyboard → Keyboards → Add New Keyboard… and choose <strong>WooKeys</strong>.</li>
-      <li>Tap <strong>WooKeys</strong> in that list and turn on <strong>Allow Full Access</strong> so the keyboard can use your settings from the app.</li>
-      <li>In any text field, hold the globe key and pick WooKeys.</li>
+      <li>Tap <strong>WooKeys</strong> in that list and turn on <strong>Allow Full Access</strong> so the keyboard can use your settings from the app, play haptics, preview what you copy and show your codes.</li>
+      <li>So pasting never asks: Settings → Apps → WooKeys → Paste from Other Apps → <strong>Allow</strong>.</li>
+      <li>In any text field, hold the globe key and pick WooKeys. The WooKeys app shows &ldquo;WooKeys is ready&rdquo; once the keyboard has opened.</li>
     </ol>
+    <p>For dictation, turn on Settings → General → Keyboard → Enable Dictation; its mic sits under the keyboard.</p>
+    <h2>Clipboard</h2>
+    <p>After you copy text, it scrolls through the Paste button above the keys; tap to paste it. Hold Paste for a second to pick from your last few copies. The WooKeys app's Clipboard page sets how many it keeps, or shows a dot instead of the scrolling text.</p>
+    <h2>Tune</h2>
+    <p>Tap the wand above the keys to fix the spelling, grammar and punctuation of the selected text, or of the whole field when nothing is selected. Hold the wand to put back what you wrote. Tune uses Apple Intelligence on your iPhone, which needs iOS 26 and Apple Intelligence turned on in Settings. The Tune page in the app has a Try it button that shows what&rsquo;s wrong if it can&rsquo;t run.</p>
+    <h2>Verification codes</h2>
+    <p>iOS doesn&rsquo;t let a keyboard read Messages, so WooKeys uses one Shortcuts automation. In the app, open Verification codes and tap Add the Automation, then Add Shortcut. iOS adds automations switched off, so open Shortcuts → Automation and turn it on. Codes then show above the keys for five minutes. iOS runs the automation only while your iPhone is unlocked, so a code that came in while it was locked shows up shortly after you unlock.</p>
     <h2>Something not working?</h2>
-    <p>Open the WooKeys app, go to Troubleshooting and copy the diagnostics report. Email it to <a href={`mailto:${profile.email}?subject=WooKeys`}>{profile.email}</a> with a short description of the problem. The report holds nothing you typed.</p>
+    <p>Open the WooKeys app, go to Help &amp; troubleshooting and tap Copy diagnostics. Email the report to <a href={`mailto:${profile.email}?subject=WooKeys`}>{profile.email}</a> with a short description of the problem. The report holds nothing you typed.</p>
     <p><a href="/wookeys/privacy/">Privacy policy</a></p>
   </article>
 </Base>
