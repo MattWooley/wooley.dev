@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const repo = 'https://github.com/MattWooley/wookeys-server';
+const commands = `git clone ${repo}.git
+cd wookeys-server
+sh setup.sh`;
+---
+<Base title="WooKeys for iPhone · Self-host AI and GIF search" og="home"
+  description="Connect your iPhone keyboard to a local Ollama model and your own GIF library over Tailscale. Get the WooKeys Docker starter and setup guide.">
+  <article class="container section">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">WooKeys for iPhone</p>
+        <h1>Put your homelab<br />on your keyboard.</h1>
+        <p>Fix a draft with a model running on your own computer. Search your GIF folder and drag a reaction into Messages. Reach both over Tailscale, even away from home.</p>
+        <div class="links">
+          <a class="primary" href="#setup">Set up my server ↓</a>
+          <a href="https://apps.apple.com/us/app/wookeys/id6838535327">Get WooKeys</a>
+        </div>
+        <p class="small">GIF search needs WooKeys 1.4 or later. Check your version before setting it up. You can use the keyboard offline without a server.</p>
+      </div>
+      <img src="/wookeys/keyboard.webp" alt="WooKeys searching a personal GIF collection for celebrate, with one result dropped into a draft." width="720" height="1036" fetchpriority="high" />
+    </header>
+    <section id="setup">
+      <p class="eyebrow">Quick start</p>
+      <h2>One address for Tune and GIF search</h2>
+      <p>Use a Mac or Linux machine that stays awake. The starter runs a small chat model in Ollama, a searchable folder of GIFs and a dedicated Tailscale device called <code>wookeys</code>. Docker publishes no host ports.</p>
+      <ol class="steps">
+        <li>
+          <h3>Get Docker and Tailscale ready</h3>
+          <p>Start <a href="https://docs.docker.com/compose/install/">Docker with Compose</a> on the computer. Allow several GB for images and the model. Sign in to <a href="https://tailscale.com/download/ios">Tailscale on your iPhone</a>. The server runs its own Tailscale client inside Docker.</p>
+        </li>
+        <li>
+          <h3>Start the server</h3>
+          <p><a href={repo + '/archive/refs/heads/main.zip'}>Download the starter ZIP</a>, unzip it and run <code>sh setup.sh</code> in the extracted folder. If you use Git, run these three lines instead.</p>
+          <div class="terminal">
+            <div><span>Terminal</span><button type="button" id="copy-setup" aria-live="polite" hidden>Copy commands</button></div>
+            <pre><code id="commands">{commands}</code></pre>
+          </div>
+          <p>The script downloads <a href="https://ollama.com/library/qwen2.5:1.5b">Qwen2.5 1.5B</a> on first use, generates a token and tests a real edit and GIF search. <a href={repo + '/blob/main/setup.sh'}>Read the script on GitHub</a>.</p>
+        </li>
+        <li>
+          <h3>Join your private network</h3>
+          <p>Open the sign-in link printed in the terminal. Choose the same Tailscale network as your phone and approve the new device if asked. Follow any prompts to enable <a href="https://tailscale.com/docs/how-to/set-up-https-certificates">MagicDNS and HTTPS</a>.</p>
+          <p><a href="https://tailscale.com/docs/features/tailscale-serve">Tailscale Serve</a> keeps access inside your tailnet. Keep Funnel off. The certificate hostname is publicly recorded, so avoid personal information in device names. Your tailnet policy controls which devices can reach the server.</p>
+          <p>Keep the final <strong>Server</strong> and <strong>Token</strong> values private. Use the full HTTPS address the script prints, including <code>.ts.net</code>.</p>
+        </li>
+        <li>
+          <h3>Connect WooKeys on iPhone</h3>
+          <p><a href="/wookeys/support/">Add the keyboard</a> and turn on <strong>Allow Full Access</strong> so it can read your settings and reach your server. In the WooKeys app, paste the same server address and token in both places.</p>
+          <dl>
+            <dt>Tune → Fix with → My server</dt>
+            <dd>Tap <strong>Try it</strong> to edit the sample. In a draft, tap the wand to edit. Hold it to undo.</dd>
+            <dt>GIF search</dt>
+            <dd>Enable the GIF button and tap <strong>Try the server</strong>. Reopen your keyboard, tap GIF and search for <strong>celebrate</strong>. Hold a GIF and drag it into Messages, or tap to copy.</dd>
+          </dl>
+        </li>
+      </ol>
+    </section>
+    <section>
+      <h2>Make it yours</h2>
+      <p><strong>Add a GIF.</strong> Drop <code>party-parrot.gif</code> into <code>gifs/</code> beside the script. Search for “parrot” right away. The starter includes 12 original reactions and searches filenames and sample tags locally.</p>
+      <p><strong>Change the model.</strong> Put <code>MODEL=qwen2.5:3b</code> in a file named <code>.env</code> beside the script, or choose another local Ollama chat model. Run <code>sh setup.sh</code> again. Larger models need more memory.</p>
+      <p><strong>Build your own integration.</strong> The starter accepts a JSON POST at <code>/</code> for edits and <code>/v1/search</code> for GIFs. You can point WooKeys at separate compatible services too. <a href={repo}>Explore the API and source</a>.</p>
+    </section>
+    <section>
+      <h2>If the connection fails</h2>
+      <p>Check that the computer is awake, Tailscale is connected on your iPhone and the server is online in the same tailnet. Check access to TCP port 443. If you see an authorization error, recheck the token in both settings.</p>
+      <p>Run <code>sh setup.sh --local</code> to test the containers without changing Tailscale. Run <code>sh setup.sh</code> to finish setup or show your connection details again. Use <code>docker compose down</code> to stop the stack and keep your model, token and device identity.</p>
+      <p>The starter processes edits and searches on your computer. Other servers may contact outside providers. <a href="/wookeys/privacy/">See what WooKeys sends</a>.</p>
+      <div class="links"><a href="/wookeys/support/">Keyboard support</a><a href={repo}>GitHub repository</a></div>
+    </section>
+  </article>
+  <script is:inline src="/wookeys/copy.js"></script>
+</Base>
+
+<style>
+  .hero { display:grid; grid-template-columns: 1.35fr 1fr; align-items:center; gap:clamp(1.5rem,5vw,4rem); }
+  .hero img { width:100%; max-width:22rem; height:auto; border-radius:1.75rem; justify-self:center; box-shadow:0 14px 40px #07163029; }
+  .eyebrow { font-weight:750; color:var(--accent); font-size:.88rem; letter-spacing:.09em; text-transform:uppercase; }
+  .small { color:var(--muted); font-size:.94rem; margin-top:1.3rem; }
+  .links { display:flex; gap:1.25rem; flex-wrap:wrap; align-items:center; font-weight:650; }
+  .primary { display:inline-block; background:var(--accent); color:var(--accent-contrast); padding:.7rem 1.15rem; border-radius:var(--radius); text-decoration:none; }
+  section { max-width:72ch; margin:3.5rem auto 0; padding-top:2.25rem; border-top:1px solid var(--border); scroll-margin-top:2rem; }
+  .steps { padding-left:1.5rem; }
+  .steps li { padding-left:.4rem; margin-top:2rem; }
+  .steps li::marker, dt { font-weight:750; color:var(--accent); }
+  dd { margin:.4rem 0 1rem; }
+  code { font-size:.92em; overflow-wrap:anywhere; }
+  .terminal { background:#09172a; color:#8df7d6; padding:1rem; border-radius:var(--radius); margin-block:1rem; }
+  .terminal div { color:#d8e5ff; font-size:.88rem; display:flex; align-items:center; justify-content:space-between; }
+  pre { white-space:pre-wrap; font-size:.93rem; margin-bottom:0; }
+  button { font:inherit; border:1px solid #7688a6; color:white; background:transparent; border-radius:.5rem; padding:.35rem .65rem; cursor:pointer; }
+  button:focus-visible { outline-color:white; }
+  @media(max-width: 46rem) { .hero { grid-template-columns:1fr; } .hero img { max-width:18rem; } }
+</style>

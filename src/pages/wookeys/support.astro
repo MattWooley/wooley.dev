@@ -6,14 +6,17 @@ import { profile } from '../../data/profile';
 <Base title="WooKeys Support" og="home" description="Set up the WooKeys keyboard and get help.">
   <article class="container section prose">
     <h1>WooKeys Support</h1>
+    <p>Have a home server? <a href="/wookeys/#setup">Set up local AI editing and GIF search over Tailscale</a>. The Docker starter includes a model and sample GIFs. GIF search requires WooKeys 1.4 or later.</p>
     <h2>Set up the keyboard</h2>
     <ol>
       <li>Open Settings → General → Keyboard → Keyboards → Add New Keyboard… and choose <strong>WooKeys</strong>.</li>
-      <li>Tap <strong>WooKeys</strong> in that list and turn on <strong>Allow Full Access</strong> so the keyboard can use your settings from the app, play haptics, preview what you copy and show your codes.</li>
+      <li>Tap <strong>WooKeys</strong> in that list and turn on <strong>Allow Full Access</strong> so the keyboard can use your settings from the app, play haptics, use the clipboard and connect to your optional servers.</li>
       <li>So pasting never asks: Settings → Apps → WooKeys → Paste from Other Apps → <strong>Allow</strong>.</li>
       <li>In any text field, hold the globe key and pick WooKeys. The WooKeys app shows &ldquo;WooKeys is ready&rdquo; once the keyboard has opened.</li>
     </ol>
     <p>For dictation, turn on Settings → General → Keyboard → Enable Dictation; its mic sits under the keyboard.</p>
+    <h2>Appearance</h2>
+    <p>In version 1.4 and later, open Appearance to choose a theme, font, bold lettering and key shape. Choose Custom to mix your own colors. Close and reopen the keyboard to apply your settings. Key shapes keep the same tap areas.</p>
     <h2>Typing and autocorrect</h2>
     <p>The WooKeys app&rsquo;s Typing behavior page sets how firm the key haptics are, and switches off anything you don&rsquo;t want: the period key, moving the cursor with the space bar, auto-capitalization, caps lock, the &ldquo;.&rdquo; shortcut, smart punctuation spacing, predictive and emoji suggestions. It can also let the symbols you use most move toward your thumb. The Autocorrect page picks which kinds of fix it makes, and resets the words it has learned.</p>
     <h2>Clipboard</h2>
@@ -21,9 +24,10 @@ import { profile } from '../../data/profile';
     <h2>Shortcut bar</h2>
     <p>The WooKeys app&rsquo;s Shortcut bar page sets which buttons show above the keys, their order, how many fit before they scroll, and whether they sit on the right or, for your left thumb, on the left. Swipe down on the bar to hide the keyboard.</p>
     <h2>Tune</h2>
-    <p>Tap the wand above the keys to fix the spelling, grammar and punctuation of the selected text, or of the whole field when nothing is selected. Hold the wand to put back what you wrote. The Tune page in the app sets how much it changes (Fix mistakes, Polish or Rewrite), whether it fixes capitalization, and your own instructions, like &ldquo;British spelling&rdquo;. Tune uses Apple Intelligence on your iPhone, which needs iOS 26 and Apple Intelligence turned on in Settings. The Tune page in the app has a Try it button that shows what&rsquo;s wrong if it can&rsquo;t run.</p>
-    <h2>Verification codes</h2>
-    <p>iOS doesn&rsquo;t let a keyboard read Messages, so WooKeys uses one Shortcuts automation. In the app, open Verification codes and tap Add the Automation, then Add Shortcut. iOS adds automations switched off, so open Shortcuts → Automation and turn it on. Codes then show above the keys for five minutes. iOS runs the automation only while your iPhone is unlocked, so a code that came in while it was locked shows up shortly after you unlock.</p>
+    <p>Tap the wand above the keys to fix the spelling, grammar and punctuation of the selected text, or of the whole field when nothing is selected. Hold the wand to put back what you wrote. The Tune page in the app sets how much it changes (Fix mistakes, Polish or Rewrite), whether it fixes capitalization, and your own instructions, like &ldquo;British spelling&rdquo;. On iPhone uses Apple Intelligence and needs iOS 26 or later on a supported device with Apple Intelligence enabled. To use a compatible server instead, choose Fix with → My server and enter its HTTPS address and token if required. Try it sends a sample to the selected engine.</p>
+    <h2>GIF search</h2>
+    <p>In WooKeys 1.4 or later, open GIF search, turn on the GIF button and enter the HTTPS address and token from <a href="/wookeys/#setup">your server setup</a>. Tap Try the server. The app checks the connection and searches for “thumbs up.” Reopen the keyboard and tap GIF. Your draft stays put while you search. Drag a result into Messages or tap it to copy. Tap ABC to return to typing.</p>
+    <p>If the button is missing, check the server address and Allow Full Access. For a Tailscale address, connect your iPhone to the same tailnet as the server. Clear the address to disconnect the GIF server.</p>
     <h2>Something not working?</h2>
     <p>Open the WooKeys app, go to Help &amp; troubleshooting and tap Copy diagnostics. Email the report to <a href={`mailto:${profile.email}?subject=WooKeys`}>{profile.email}</a> with a short description of the problem. The report holds nothing you typed.</p>
     <p><a href="/wookeys/privacy/">Privacy policy</a></p>
