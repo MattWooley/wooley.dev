@@ -1,6 +1,6 @@
 # wooley.dev
 
-Matthew Wooley's site. It's built with Astro 7 and strict TypeScript, and deployed by Cloudflare Pages from `master`. Every other branch gets a preview at `<branch>.wooley-dev.pages.dev`.
+Matthew Wooley's site. It's built with Astro 7 and strict TypeScript, and deployed by Cloudflare Pages from `master`. Every other branch gets a preview at `<branch>.wooleydev.pages.dev`.
 
 ```bash
 npm ci
