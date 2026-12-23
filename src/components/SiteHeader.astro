@@ -2,7 +2,10 @@
 import { profile } from '../data/profile';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const links = [{ href: '/resume/', label: 'Résumé' }] as const;
+const links = [
+  { href: '/blog/', label: 'Blog' },
+  { href: '/resume/', label: 'Résumé' },
+] as const;
 ---
 
 <header class="site-header">

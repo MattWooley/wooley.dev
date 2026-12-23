@@ -7,6 +7,13 @@ export function formatYearMonth(ym: string): string {
   return monthYear.format(new Date(Date.UTC(year, month - 1, 1)));
 }
 
+const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
+/** A post's date, e.g. "December 23, 2026". Front matter dates are midnight UTC. */
+export function formatDay(date: Date): string {
+  return day.format(date);
+}
+
 /** "Apr 2025 – Present". */
 export function formatSpan(span: Span): string {
   return `${formatYearMonth(span.start)} – ${span.end === null ? 'Present' : formatYearMonth(span.end)}`;

@@ -1,6 +1,6 @@
 # wooley.dev
 
-Matthew Wooley's site. It's built with Astro 7 and strict TypeScript, and deployed by Cloudflare Pages from `master`. Every other branch gets a preview at `<branch>.wooley-dev.pages.dev`.
+Matthew Wooley's site. It's built with Astro 7 and strict TypeScript, and deployed by Cloudflare Pages from `master`. Every other branch gets a preview at `<branch>.wooleydev.pages.dev`.
 
 ```bash
 npm ci
@@ -17,12 +17,30 @@ npm run preview
 | Jobs (dates are `YYYY-MM`; `end: null` means current) | `src/data/experience.yaml` |
 | Home-page highlight cards | `src/data/highlights.yaml` |
 | Education, certifications (badge image + verify link), skills | `src/data/*.yaml` |
+| Blog posts (one Markdown file each; the file name is the URL) | `src/content/blog/*.md` |
 | Field types and validation for all the above | `src/content.config.ts` (Zod schemas; a bad date fails the build) |
-| Social cards (`/og/<page>.png`, rendered at build time) | `src/lib/og.ts` |
+| Social cards (`/og/<page>.png` and `/og/blog-<post>.png`, rendered at build time) | `src/lib/og.ts` |
 | Colours, layout, print styles | `src/styles/global.css` |
 | Security headers, CSP, caching | `public/_headers` |
 | The only JavaScript (theme toggle, print button) | `public/site.js` |
 | CI budgets | `lighthouserc.json`, `.github/workflows/ci.yml` |
+
+## Adding a blog post
+
+Create `src/content/blog/<slug>.md`. It publishes at `/blog/<slug>/` when it reaches `master`.
+
+```yaml
+---
+title: What the post is called
+description: One or two sentences for the blog index, search results and the feed.
+published: 2026-12-23
+updated: 2026-12-30 # optional
+---
+```
+
+- The index, the RSS feed (`/blog/rss.xml`), the sitemap and the social card pick it up by themselves.
+- Images go in `src/assets/blog/<slug>/`. Link them with a relative path and Astro resizes them. Strip the metadata from screenshots first.
+- This repo and its branch previews are public, so a draft on a branch can be read by anyone who finds it.
 
 ## Guarantees CI enforces
 

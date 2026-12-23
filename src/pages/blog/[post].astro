@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { profile } from '../../data/profile';
+import Base from '../../layouts/Base.astro';
+import { formatDay } from '../../lib/dates';
+import { getPosts } from '../../lib/posts';
+
+export const getStaticPaths = (async () =>
+  (await getPosts()).map((post) => ({ params: { post: post.id }, props: { post } }))) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { title, description, published, updated } = post.data;
+const { Content } = await render(post);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: published.toISOString(),
+  dateModified: (updated ?? published).toISOString(),
+  author: { '@type': 'Person', name: profile.name, url: Astro.site?.href },
+  image: new URL(`/og/blog-${post.id}.png`, Astro.site).href,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<Base title={title} description={description} og={`blog-${post.id}`} published={published} jsonLd={jsonLd}>
+  <article class="container section post">
+    <header class="post__header">
+      <p class="eyebrow"><a href="/blog/">Blog</a></p>
+      <h1>{title}</h1>
+      <p class="post__date">
+        <time datetime={published.toISOString().slice(0, 10)}>{formatDay(published)}</time>
+        {updated && <span> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDay(updated)}</time></span>}
+      </p>
+    </header>
+    <Content />
+  </article>
+</Base>
