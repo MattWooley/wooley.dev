@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /** A year and month, e.g. "2021-04". Ordering and display both derive from it. */
@@ -74,4 +74,16 @@ const skills = defineCollection({
   }),
 });
 
-export const collections = { experience, highlights, education, certifications, skills, recognition };
+/** One Markdown file per post; the file name is the URL: /blog/<file name>/ */
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    /** Used on the blog page, in search results, in link previews and in the feed. */
+    description: z.string(),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { blog, experience, highlights, education, certifications, skills, recognition };

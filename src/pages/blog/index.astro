@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { formatDay } from '../../lib/dates';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" og="blog" description="Things Matthew Wooley builds, and how they work.">
+  <div class="container section blog">
+    <h1>Blog</h1>
+    <p class="blog__intro">Things I build, and how they work. <a href="/blog/rss.xml">RSS feed</a></p>
+    <ul class="posts" role="list">
+      {
+        posts.map(({ id, data }) => (
+          <li>
+            <time datetime={data.published.toISOString().slice(0, 10)}>{formatDay(data.published)}</time>
+            <h2><a href={`/blog/${id}/`}>{data.title}</a></h2>
+            <p>{data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
