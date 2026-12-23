@@ -145,6 +145,6 @@ The camera also answers with a 301 redirect unless the RTSP request names the pr
 
 ## What's still missing
 
-Browsing MakerWorld and printing in one tap needs Bambu's cloud, so that's gone for good on this setup. The job card shows a cube instead of the model, because my command-line slicer doesn't save a thumbnail. And I haven't used the dashboard's pause and stop buttons on a real print yet.
+I can't pick a model on MakerWorld and print it from my phone. That isn't a limit of LAN mode: bambu-gateway's app opens MakerWorld, and its server slices the model and sends it to the printer over the LAN. The job card shows a cube instead of the model, because my command-line slicer doesn't save a thumbnail. And I haven't used the dashboard's pause and stop buttons on a real print yet.
 
 LiveStatus and the dashboard card aren't public. They're built around my phone and my network. If you'd use either one, [email me](mailto:matthew@wooley.dev) and tell me what you're running.
