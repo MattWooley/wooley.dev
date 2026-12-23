@@ -6,7 +6,7 @@ published: 2026-12-23
 
 I run my Bambu Lab P2S in LAN Only mode with Developer Mode on, because I don't want a vendor's cloud between me and my printer. That costs you Bambu Handy: no camera on your phone, no progress, no message when a print goes wrong. I was a little envious of everyone who still had it.
 
-So I asked for the Handy experience back, running on my own network. This is where it stands four prints in.
+So I asked for the Handy experience back, running on my own network. This is how its first four prints went, and what I changed afterwards.
 
 <figure class="shots">
 
@@ -14,7 +14,7 @@ So I asked for the Handy experience back, running on my own network. This is whe
 
 ![The dashboard's History tab, with a photo of a finished plate, how long it took and how much filament it used.](../../assets/blog/p2s-lock-screen/history.png)
 
-<figcaption>The dashboard during a print, and the photo it keeps of every finished plate. The bolt and percentage in the Dynamic Island are the Live Activity.</figcaption>
+<figcaption>The dashboard during a print, and the photo it keeps of every finished plate. The bolt and percentage in the Dynamic Island are the Live Activity. It has since switched to showing the time left.</figcaption>
 </figure>
 
 Claude Code wrote nearly all of it. I said what I wanted, used it on real prints and reported what was off. The first version of the dashboard, the alerts and the lock screen wiring took it about 25 minutes.
@@ -54,8 +54,11 @@ actions:
                    else 'running',
           'progress': (states('sensor.p2s_print_progress')
                        | float(0) / 100) | round(2),
-          'detail': 'Layer ' ~ states('sensor.p2s_current_layer')
-                    ~ ' of ' ~ states('sensor.p2s_total_layer_count'),
+          'ends_at': (as_timestamp(now())
+                      + states('sensor.p2s_remaining_time')
+                        | float(0) * 3600) | int
+                     if is_state('sensor.p2s_print_status', 'running')
+                     else none,
           'url': 'homeassistant://navigate/p2s-printer/printer'
         } }}
   - action: shell_command.livestatus_update
@@ -65,11 +68,11 @@ actions:
 
 The first post for an `id` starts a Live Activity on the phone and later ones update it. An `end` call turns it green or red and clears it half an hour later.
 
-One hop isn't local. Live Activity pushes go through Apple, so the print's name, layer and percentage do too.
+One hop isn't local. Live Activity pushes go through Apple, so the print's name, progress, finish time and a small picture of the model do too.
 
 Starting is the awkward bit. Apple hands out one token for starting activities, and [a separate token for each activity](https://developer.apple.com/documentation/activitykit/starting-and-updating-live-activities-with-activitykit-push-notifications) once it's running. The server sends the start, then waits for the phone to wake up and report the new token back over Tailscale. Until that arrives it can't update anything, so it holds on to the latest status. An early test took 163 seconds. The four prints took one to three seconds each.
 
-## Every percent is a push
+## Every percent was a push
 
 Home Assistant's app can show Live Activities by itself, so a separate server needs a reason. Mine is the push limit. Home Assistant allows [500 notifications a day per phone](https://companion.home-assistant.io/docs/notifications/notification-details), each Live Activity update counts as one, and my fault alerts come out of the same 500.
 
@@ -84,7 +87,9 @@ Home Assistant's app can show Live Activities by itself, so a separate server ne
 <figcaption>Each line is one push to my phone. The shaded gap in the first print is a 53-minute pause after an AMS fault. The three lines inside it are a 20-minute heartbeat that keeps the activity from going stale.</figcaption>
 </figure>
 
-At this rate, a sixth print in one day would hit the limit. There's a smarter fix than running your own server: send the finish time once, let the phone count down by itself, and push again only when the estimate moves. ha-bambu-live-activity does that. Mine still pushes every percent.
+At that rate, a sixth print in one day would hit the limit. There's a smarter fix than running your own server: send the finish time once, let the phone count down by itself, and push again only when the estimate moves. ha-bambu-live-activity does that, and after these four prints I borrowed the idea.
+
+The server now skips an update when the finish time has moved by less than two minutes. After 15 quiet minutes the next one goes through anyway, so the activity doesn't go stale. Replaying these four prints through the new rules gives about 40 pushes instead of 345. My phone has only run it with a made-up status so far. A real print comes next.
 
 ## The first real fault
 
@@ -145,6 +150,8 @@ The camera also answers with a 301 redirect unless the RTSP request names the pr
 
 ## What's still missing
 
-I can't pick a model on MakerWorld and print it from my phone. That isn't a limit of LAN mode: bambu-gateway's app opens MakerWorld, and its server slices the model and sends it to the printer over the LAN. The job card shows a cube instead of the model, because my command-line slicer doesn't save a thumbnail. And I haven't used the dashboard's pause and stop buttons on a real print yet.
+I can't pick a model on MakerWorld and print it from my phone. That isn't a limit of LAN mode: bambu-gateway's app opens MakerWorld, and its server slices the model and sends it to the printer over the LAN. I also haven't used the dashboard's pause and stop buttons on a real print yet.
+
+The picture of the model on the lock screen is new too, and it hasn't been through a real print yet. For these four, the dashboard's job card showed a cube because my command-line slicer didn't save a thumbnail. OrcaSlicer needs a display to draw one, so it now runs on a virtual one with `xvfb-run`. Home Assistant passes the picture on to the lock screen, shrunk to under 2 KB because a Live Activity push can't be bigger than 4 KB.
 
 LiveStatus and the dashboard card aren't public. They're built around my phone and my network. If you'd use either one, [email me](mailto:matthew@wooley.dev) and tell me what you're running.
