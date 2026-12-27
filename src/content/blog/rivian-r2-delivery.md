@@ -1,17 +1,17 @@
 ---
 title: My Rivian R2 delivery, and what Rivian does about it
-description: A running record of a rough R2 delivery in Houston, the six things I asked Rivian to do about it, and every reply I get.
+description: A running record of a rough R2 delivery in Houston, what I asked Rivian to do about it, and every reply I get.
 published: 2026-12-26
 updated: 2026-12-26
 ---
 
-We took delivery of our Rivian R2 in Houston on December 22, 2026. I like the vehicle a lot. The delivery was a mess, and on December 26 I sent Rivian a written complaint with six specific requests.
+We took delivery of our Rivian R2 in Houston on December 22, 2026. I like the vehicle a lot. The delivery was a mess, and on December 26 I sent Rivian a written complaint with six specific requests. That evening I added a seventh, after finding that two things we paid for weren't in the car.
 
 This page is the public record of what happens next. I'll add each reply, and each deadline that passes without one, until every request is settled. If Rivian makes something right, I'll say so here too.
 
 ## Where each request stands
 
-Last checked December 26, 2026, in the evening. Rivian has replied once to say it's reviewing this. Nothing is settled yet.
+Last checked December 26, 2026, in the evening. Rivian has replied once, before I sent the seventh request, to say it's reviewing this. Nothing is settled yet.
 
 1. **Service visit: open.** Open a service request for the three defects below and schedule mobile service at our home.
 2. **Auto insurance dates: open.** Move the start of our Rivian Insurance policy from December 19 to December 22, the day we got the car, and refund the difference.
@@ -19,8 +19,9 @@ Last checked December 26, 2026, in the evening. Rivian has replied once to say i
 4. **Seat fans: open.** Offer a way to add the missing backrest fans, or tell me why owners weren't told before delivery.
 5. **The December 18 call: open.** Review it, including any recording, and tell me what's being done about it.
 6. **A written explanation: open.** Have someone explain why the purchase reminders kept coming when a delay was possible.
+7. **Missing spare tire and sunshade: open.** Get both to our home by December 31, tell me why they weren't with the car, and check the rest of the order.
 
-If I don't have answers by the end of December 30, I'll follow up in writing.
+If I don't have answers to the first six by the end of December 30, I'll follow up in writing.
 
 ## What happened
 
@@ -47,6 +48,19 @@ At 3:54 PM, 54 minutes after the purchase deadline, a text moved the appointment
 <figcaption>The passenger window seal after the drive home.</figcaption>
 </figure>
 
+## The missing spare tire and sunshade
+
+Our order lists a compact spare tire for $755 and a front sunshade for $125. That's $880 before tax. On December 26, four days after delivery, I lifted the trunk floor and found no spare. The slots for its wrench and socket were empty too. We never received the sunshade either.
+
+I've found no message from Rivian saying either one was missing or would come later. Checking the car against the order before handing it over should have caught this.
+
+<figure>
+
+![The open compartment under the trunk floor. The round well for the spare tire is empty, and so are the molded slots for its tools. Two gray bags sit in other parts of the compartment.](../../assets/blog/rivian-r2-delivery/spare-compartment.jpg)
+
+<figcaption>The spare tire compartment on December 26. The spare belongs in the round well.</figcaption>
+</figure>
+
 ## The missing seat fans
 
 Rivian removed the backrest ventilation fans from the front seats on newer R2s, including ours. I test drove an R2 on August 22 and ordered on October 21. I've found no message from Rivian telling me about the change, before the order or before delivery.
@@ -70,5 +84,7 @@ I've found nothing in writing from Rivian Insurance warning us that storm exposu
 > Thank you for your email and flagging your experience. That is not the experience we aim for. We are reviewing your history and will provide a follow-up.
 
 It doesn't answer any of the six requests yet. I'm waiting for the follow-up.
+
+**December 26, 8:14 PM, me to Rivian.** I replied that the spare tire and sunshade are missing, and attached the photo. I asked for both by Thursday, December 31, or a reason and a firm date. I also asked for one person to own all of this. The problems keep compounding, and to me it doesn't look like anyone was making sure the whole transaction was done right.
 
 I've left staff names, our address and our account numbers off this page.
