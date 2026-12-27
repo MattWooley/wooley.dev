@@ -2,6 +2,7 @@
 title: My Rivian R2 delivery, and what Rivian does about it
 description: A running record of a rough R2 delivery in Houston, the six things I asked Rivian to do about it, and every reply I get.
 published: 2026-12-26
+updated: 2026-12-26
 ---
 
 We took delivery of our Rivian R2 in Houston on December 22, 2026. I like the vehicle a lot. The delivery was a mess, and on December 26 I sent Rivian a written complaint with six specific requests.
@@ -19,7 +20,7 @@ Last checked December 26, 2026, in the evening. Rivian has replied once to say i
 5. **The December 18 call: open.** Review it, including any recording, and tell me what's being done about it.
 6. **A written explanation: open.** Have someone explain why the purchase reminders kept coming when a delay was possible.
 
-I'm giving Rivian three business days, through December 30, to answer the requests. After that I'll follow up in writing.
+If I don't have answers by the end of December 30, I'll follow up in writing.
 
 ## What happened
 
@@ -46,9 +47,9 @@ At 3:54 PM, 54 minutes after the purchase deadline, a text moved the appointment
 <figcaption>The passenger window seal after the drive home.</figcaption>
 </figure>
 
-## The seat fans nobody mentioned
+## The missing seat fans
 
-Rivian removed the backrest ventilation fans from the front seats on newer R2s, including ours. I test drove an R2 on August 22 and ordered on October 21. Rivian never told me about the change, before the order or before delivery.
+Rivian removed the backrest ventilation fans from the front seats on newer R2s, including ours. I test drove an R2 on August 22 and ordered on October 21. I've found no message from Rivian telling me about the change, before the order or before delivery.
 
 [RivianTrackr reported it](https://riviantrackr.com/news/rivian-r2-removes-backrest-seat-ventilation/) on October 7, with Rivian's confirmation. The stated reason is cabin noise. A buyer shouldn't need to follow a news site to learn that a feature was removed. When I checked on December 26, [Rivian's R2 page](https://rivian.com/r2) still said "heated and ventilated front seats" and didn't mention the backrest.
 
@@ -56,7 +57,7 @@ Rivian removed the backrest ventilation fans from the front seats on newer R2s, 
 
 We chose Rivian Insurance because we wanted to bundle our auto and home policies. On December 16 I sent them our address and our current home policy's declarations page, which shows a separate hurricane deductible.
 
-Nobody told us that storm exposure could rule out the home policy. We learned that from a Nationwide letter dated December 18, which gave the reason as "Ineligible hurricane exposure." The carrier gets to make that decision. I wanted a warning that it was possible before we picked Rivian Insurance for the bundle.
+I've found nothing in writing from Rivian Insurance warning us that storm exposure could rule out the home policy. We learned that from a Nationwide letter dated December 18, which gave the reason as "Ineligible hurricane exposure." The carrier gets to make that decision. I wanted a warning that it was possible before we picked Rivian Insurance for the bundle.
 
 ## The back-and-forth
 
@@ -64,7 +65,7 @@ Nobody told us that storm exposure could rule out the home policy. We learned th
 
 **December 26, 10:48 AM, automated replies.** Rivian Insurance said an advisor will respond within 24 hours. Customer Service said replies to its message aren't monitored and pointed me to a web form.
 
-**December 26, 1:51 PM, Rivian Delivery to me.** The first reply from a person, an assistant manager:
+**December 26, 1:51 PM, Rivian Delivery to me.** The first reply from a person:
 
 > Thank you for your email and flagging your experience. That is not the experience we aim for. We are reviewing your history and will provide a follow-up.
 
