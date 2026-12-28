@@ -314,6 +314,42 @@ img {
   font-weight: 750;
   letter-spacing: -0.02em;
 }
+.section__intro {
+  max-width: var(--measure);
+  margin-bottom: 1.5rem;
+}
+.work,
+.projects {
+  display: grid;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.projects {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.work p,
+.project p {
+  margin: 0;
+  color: var(--muted);
+}
+.project {
+  display: flex;
+  flex-direction: column;
+}
+.project .chips {
+  margin-top: 1rem;
+}
+.project .project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 0.9rem;
+}
 .about p {
   max-width: var(--measure);
 }

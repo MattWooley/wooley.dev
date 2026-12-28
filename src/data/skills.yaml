@@ -1,7 +1,12 @@
+- id: ai
+  order: 0
+  category: AI
+  items: [Agentic workflows, Claude Code, Claude Agent SDK, Claude API, MCP, Ollama]
+
 - id: technologies
   order: 1
   category: Technologies
-  items: [Event-driven architecture, C#, .NET, ASP.NET, Blazor, React, Angular, TypeScript, Vite, AWS Lambda, Java, Entity Framework, LINQ, SignalR, WebSockets, MQTT, SOAP, WPF, VSTO, MVC, ORM]
+  items: [Event-driven architecture, C#, .NET, ASP.NET, Blazor, React, Angular, TypeScript, Rust, Vite, AWS Lambda, Java, Entity Framework, LINQ, SignalR, WebSockets, MQTT, SOAP, WPF, VSTO, MVC, ORM]
 
 - id: cloud
   order: 2
@@ -16,4 +21,4 @@
 - id: tools
   order: 4
   category: Tools
-  items: [Rider, Visual Studio, VS Code, ReSharper, Git, GitHub, Azure DevOps, TFS, Jira, Postman, SoapUI, Wireshark]
+  items: [Rider, Visual Studio, VS Code, ReSharper, Git, GitHub, Docker, Azure DevOps, TFS, Jira, Postman, SoapUI, Wireshark]

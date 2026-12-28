@@ -1,27 +1,26 @@
-- id: client-trust
+- id: production
   order: 1
-  metric: Trust first
+  metric: 3 prototypes
   text: >-
-    Clients always know what we can and can't deliver before they commit. That candor is how I take
-    financial-services prototypes to production at Praxent, and why clients keep trusting the plan.
+    Taken to production for financial-services clients at Praxent, including a platform built to scale for a
+    national provider of IRA, HSA and retirement-plan services.
 
 - id: modernization
   order: 2
   metric: $6M
   text: >-
-    Architected and implemented a modernization of a legacy monolith for a state agency to an AWS ECS
-    solution with event sourcing, analytics, and scalability on a $6M budget.
+    The budget for a two-year project I led at Headspring, moving a state agency's legacy monolith to AWS with
+    event sourcing and analytics.
 
 - id: enterprise-dotnet
   order: 3
   metric: $2M
   text: >-
-    Designed and developed enterprise-level systems leveraging .NET and related platforms, positively
-    impacting $2M in revenue.
+    Revenue uncovered through automation at Baker Hughes, with .NET applications working on real-time data from
+    the field.
 
 - id: open-standard
   order: 4
-  metric: Global impact
+  metric: Open standard
   text: >-
-    Noted for essential contributions to an open-source industry data standard adopted by companies
-    globally, gaining a superb reputation for knowledge in responsive, testable, and scalable code.
+    I contributed to an open-source industry data standard that companies around the world use.

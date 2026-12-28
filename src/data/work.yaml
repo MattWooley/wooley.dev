@@ -1,0 +1,21 @@
+# The home page's "What I do at Praxent" cards. Never name Praxent's clients here.
+- id: agentic-workflows
+  order: 1
+  title: Agentic workflows
+  text: >-
+    Praxent partners with Anthropic, and we use Claude to build agents that help us deliver faster and more
+    securely. We're building new agentic workflows all the time, for our own teams and for clients.
+
+- id: ai-transformation
+  order: 2
+  title: AI transformation and enablement
+  text: >-
+    We work across fintech to put AI to use in day-to-day work, and to help the people doing that work get
+    comfortable with it.
+
+- id: modernization
+  order: 3
+  title: Modernizing the stack
+  text: >-
+    We help IRA and HSA providers and other financial institutions update the systems they already depend on,
+    so they're ready for what AI makes possible.
