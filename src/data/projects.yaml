@@ -1,0 +1,72 @@
+# The home page's "What I tinker with at home" cards. This is public: no addresses, host names, device
+# identifiers or details of who is home when. `links` is optional; leave it out if nothing is published.
+- id: wookeys
+  order: 1
+  name: WooKeys
+  text: >-
+    An iPhone keyboard I made because I wanted one that worked my way. It can fix a draft using a model on
+    your own computer, and search your own GIFs.
+  tags: [iOS, Ollama, Tailscale]
+  links:
+    - { label: See WooKeys, href: /wookeys/ }
+    - { label: Server code, href: "https://github.com/MattWooley/wookeys-server" }
+
+- id: printer
+  order: 2
+  name: A 3D printer off the cloud
+  text: >-
+    My Bambu P2S runs on my own network. Home Assistant gives me the live view and fault alerts, and a small
+    push server puts each print on my lock screen.
+  tags: [Home Assistant, MQTT, Swift]
+  links:
+    - { label: Read the post, href: /blog/p2s-lock-screen/ }
+
+- id: voice-agents
+  order: 3
+  name: Coding agents I can talk to
+  text: >-
+    I ask Siri what my coding agents are up to, or hand them something new, and get a short spoken answer
+    back. The agents run on machines at home.
+  tags: [Claude Agent SDK, MCP, TypeScript]
+
+- id: doorbell
+  order: 4
+  name: Teaching a doorbell to speak ONVIF
+  text: >-
+    My Reolink doorbell and UniFi Protect didn't get along. I wrote a small Rust service to sit between them
+    and patched go2rtc to keep the video steady.
+  tags: [Rust, ONVIF, Docker]
+  links:
+    - { label: Code on GitHub, href: "https://github.com/MattWooley/doorbell-onvif-shim" }
+
+- id: room-scan
+  order: 5
+  name: Room scanner
+  text: >-
+    Walk around a room with an iPhone and get a measured 3D model, processed on a graphics card at home. I'm
+    still testing it, and it still gets some rooms wrong.
+  tags: [Rust, LiDAR, iOS]
+
+- id: cat-library
+  order: 6
+  name: A library wall for the cats
+  text: >-
+    I'm designing a built-in library with a cat route through it. The plan lives in code, which works out the
+    3D model, the parts list and the cut list.
+  tags: [C#, OpenSCAD, three.js]
+
+- id: linux-desktop
+  order: 7
+  name: Fixing my own Linux desktop
+  text: >-
+    My fans spun up whenever I switched the monitor away, so I tracked down why and wrote a small Wayland
+    service to stop it. I also dictate to this machine, with speech recognition running locally.
+  tags: [Rust, Wayland, KDE]
+
+- id: homelab
+  order: 8
+  name: The homelab
+  text: >-
+    Home Assistant, a NAS, Plex, local language models and a household budget app, all self-hosted. Something
+    usually needs fixing, and I don't mind.
+  tags: [Docker, SQLite, Home Assistant]

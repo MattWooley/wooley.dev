@@ -43,6 +43,22 @@ const highlights = defineCollection({
   }),
 });
 
+const work = defineCollection({
+  loader: file('src/data/work.yaml'),
+  schema: z.object({ title: z.string(), text: z.string(), order: z.number().int() }),
+});
+
+const projects = defineCollection({
+  loader: file('src/data/projects.yaml'),
+  schema: z.object({
+    name: z.string(),
+    text: z.string(),
+    tags: z.array(z.string()).min(1),
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    order: z.number().int(),
+  }),
+});
+
 const education = defineCollection({
   loader: file('src/data/education.yaml'),
   schema: z.object({
@@ -86,4 +102,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog, experience, highlights, education, certifications, skills, recognition };
+export const collections = { blog, experience, work, projects, highlights, education, certifications, skills, recognition };

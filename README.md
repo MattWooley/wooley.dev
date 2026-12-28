@@ -15,6 +15,8 @@ npm run preview
 |---|---|
 | Name, title, tagline, about text, email, LinkedIn | `src/data/profile.ts` |
 | Jobs (dates are `YYYY-MM`; `end: null` means current) | `src/data/experience.yaml` |
+| Home-page Praxent cards | `src/data/work.yaml` |
+| Home-page home-project cards (public: no addresses or device details) | `src/data/projects.yaml` |
 | Home-page highlight cards | `src/data/highlights.yaml` |
 | Education, certifications (badge image + verify link), skills | `src/data/*.yaml` |
 | Blog posts (one Markdown file each; the file name is the URL) | `src/content/blog/*.md` |

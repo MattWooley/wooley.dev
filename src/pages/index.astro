@@ -6,6 +6,8 @@ import { profile } from '../data/profile';
 import Base from '../layouts/Base.astro';
 
 const highlights = (await getCollection('highlights')).sort((a, b) => a.data.order - b.data.order);
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const certifications = (await getCollection('certifications')).sort((a, b) => a.data.order - b.data.order);
 const education = await getCollection('education');
@@ -51,13 +53,18 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="container section" aria-labelledby="highlights-title">
-    <h2 id="highlights-title">Career highlights</h2>
-    <ul class="highlights" role="list">
+  <section class="container section" aria-labelledby="work-title">
+    <h2 id="work-title">What I do at Praxent</h2>
+    <p class="section__intro">
+      <a href={profile.employer.url} rel="noopener" target="_blank">Praxent</a> is an AI transformation firm for financial
+      services and an Anthropic partner. I love working here: the problems are interesting, and the people are good to
+      work with. This is what we're busy with right now.
+    </p>
+    <ul class="work" role="list">
       {
-        highlights.map(({ data }) => (
-          <li class="card highlight">
-            <span class="highlight__metric">{data.metric}</span>
+        work.map(({ data }) => (
+          <li class="card">
+            <h3>{data.title}</h3>
             <p>{data.text}</p>
           </li>
         ))
@@ -83,6 +90,46 @@ const jsonLd = {
     {profile.about.map((paragraph) => <p>{paragraph}</p>)}
   </section>
 
+  <section class="container section" aria-labelledby="projects-title">
+    <h2 id="projects-title">What I tinker with at home</h2>
+    <p class="section__intro">
+      I'm a nerd after hours too. Most of these started with something that annoyed me, and I build a lot of them with
+      Claude Code. I write some of them up on <a href="/blog/">the blog</a>.
+    </p>
+    <ul class="projects" role="list">
+      {
+        projects.map(({ data }) => (
+          <li class="card project">
+            <h3>{data.name}</h3>
+            <p>{data.text}</p>
+            <ul class="chips" role="list">
+              {data.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+            {data.links.length > 0 && (
+              <p class="project__links">
+                {data.links.map(({ label, href }) => <a href={href}>{label}</a>)}
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container section" aria-labelledby="highlights-title">
+    <h2 id="highlights-title">A few things from along the way</h2>
+    <ul class="highlights" role="list">
+      {
+        highlights.map(({ data }) => (
+          <li class="card highlight">
+            <span class="highlight__metric">{data.metric}</span>
+            <p>{data.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
   <section class="container section" aria-labelledby="toolbox-title">
     <h2 id="toolbox-title">Toolbox</h2>
     <div class="toolbox">
@@ -100,8 +147,8 @@ const jsonLd = {
   </section>
 
   <section class="container section cta" aria-labelledby="cta-title">
-    <h2 id="cta-title">Let's connect</h2>
-    <p>The big picture, the details, and a positive vibe along the way. I'm one email away.</p>
+    <h2 id="cta-title">Say hello</h2>
+    <p>Work, homelab or old rig stories. I'm one email away.</p>
     <div class="actions actions--center">
       <a class="button button--primary" href={`mailto:${profile.email}`}>{profile.email}</a>
       <a class="button" href="/resume/">Full résumé</a>
