@@ -77,3 +77,13 @@
     Home Assistant, a NAS, Plex, local language models and a household budget app, all self-hosted. Something
     usually needs fixing, and I don't mind.
   tags: [Docker, SQLite, Home Assistant]
+
+- id: one-handed-squeezer
+  order: 9
+  name: A one-handed toothpaste squeezer
+  text: >-
+    A 3D-printed squeezer you pinch, with a ratchet that holds the tube between pinches. I'm on the third
+    version, and changing the tube still takes two hands.
+  tags: [3D printing, Accessibility, Rust]
+  links:
+    - { label: Read the post, href: /blog/one-handed-squeezer/ }
