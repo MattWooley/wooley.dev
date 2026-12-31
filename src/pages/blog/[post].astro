@@ -32,8 +32,8 @@ const jsonLd = {
       <p class="eyebrow"><a href="/blog/">Blog</a></p>
       <h1>{title}</h1>
       <p class="post__date">
-        {started && <>Started <time datetime={started.toISOString().slice(0, 10)}>{formatDay(started)}</time> · Posted </>}
-        <time datetime={published.toISOString().slice(0, 10)}>{formatDay(published)}</time>
+        {started && 'Started '}
+        <time datetime={(started ?? published).toISOString().slice(0, 10)}>{formatDay(started ?? published)}</time>
         {updated && <span> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDay(updated)}</time></span>}
       </p>
     </header>
