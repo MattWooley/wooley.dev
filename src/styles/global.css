@@ -668,6 +668,18 @@ img {
 .post .astro-code {
   background: var(--surface);
 }
+.post table {
+  width: 100%;
+  margin-block: 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.post :is(th, td) {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
 .post figure {
   margin: 2rem 0;
 }

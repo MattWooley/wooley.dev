@@ -28,6 +28,8 @@
     I ask Siri what my coding agents are up to, or hand them something new, and get a short spoken answer
     back. The agents run on machines at home.
   tags: [Claude Agent SDK, MCP, TypeScript]
+  links:
+    - { label: Read the post, href: /blog/siri-coding-agents/ }
 
 - id: doorbell
   order: 4
@@ -37,6 +39,7 @@
     and patched go2rtc to keep the video steady.
   tags: [Rust, ONVIF, Docker]
   links:
+    - { label: Read the post, href: /blog/doorbell-onvif/ }
     - { label: Code on GitHub, href: "https://github.com/MattWooley/doorbell-onvif-shim" }
 
 - id: room-scan
@@ -46,6 +49,8 @@
     Walk around a room with an iPhone and get a measured 3D model, processed on a graphics card at home. I'm
     still testing it, and it still gets some rooms wrong.
   tags: [Rust, LiDAR, iOS]
+  links:
+    - { label: Read the post, href: /blog/room-scanner/ }
 
 - id: cat-library
   order: 6
@@ -62,6 +67,8 @@
     My fans spun up whenever I switched the monitor away, so I tracked down why and wrote a small Wayland
     service to stop it. I also dictate to this machine, with speech recognition running locally.
   tags: [Rust, Wayland, KDE]
+  links:
+    - { label: Read the post, href: /blog/linux-fans-kvm/ }
 
 - id: homelab
   order: 8
@@ -70,3 +77,13 @@
     Home Assistant, a NAS, Plex, local language models and a household budget app, all self-hosted. Something
     usually needs fixing, and I don't mind.
   tags: [Docker, SQLite, Home Assistant]
+
+- id: one-handed-squeezer
+  order: 9
+  name: A one-handed toothpaste squeezer
+  text: >-
+    A 3D-printed squeezer you pinch, with a ratchet that holds the tube between pinches. I'm on the third
+    version, and changing the tube still takes two hands.
+  tags: [3D printing, Accessibility, Rust]
+  links:
+    - { label: Read the post, href: /blog/one-handed-squeezer/ }
