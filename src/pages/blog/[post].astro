@@ -10,7 +10,7 @@ export const getStaticPaths = (async () =>
   (await getPosts()).map((post) => ({ params: { post: post.id }, props: { post } }))) satisfies GetStaticPaths;
 
 const { post } = Astro.props;
-const { title, description, published, updated } = post.data;
+const { title, description, started, published, updated } = post.data;
 const { Content } = await render(post);
 
 const jsonLd = {
@@ -32,6 +32,7 @@ const jsonLd = {
       <p class="eyebrow"><a href="/blog/">Blog</a></p>
       <h1>{title}</h1>
       <p class="post__date">
+        {started && <>Started <time datetime={started.toISOString().slice(0, 10)}>{formatDay(started)}</time> · Posted </>}
         <time datetime={published.toISOString().slice(0, 10)}>{formatDay(published)}</time>
         {updated && <span> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDay(updated)}</time></span>}
       </p>

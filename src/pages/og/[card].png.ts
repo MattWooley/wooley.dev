@@ -10,7 +10,7 @@ export const getStaticPaths = (async () => {
     ...Object.entries(ogCards).map(([card, text]) => ({ params: { card }, props: text })),
     ...posts.map(({ id, data }) => ({
       params: { card: `blog-${id}` },
-      props: { heading: data.title, subheading: profile.name, label: formatDay(data.published) },
+      props: { heading: data.title, subheading: profile.name, label: data.started ? `Started ${formatDay(data.started)}` : formatDay(data.published) },
     })),
   ];
 }) satisfies GetStaticPaths;

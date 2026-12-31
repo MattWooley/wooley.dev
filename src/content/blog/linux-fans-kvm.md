@@ -1,6 +1,7 @@
 ---
 title: Why my fans spun up every time I switched the monitor away
 description: With no monitor connected, a few apps on my KDE desktop could keep a CPU core busy drawing for nobody. A small Wayland service fixed it.
+started: 2026-10-09
 published: 2026-12-30
 ---
 

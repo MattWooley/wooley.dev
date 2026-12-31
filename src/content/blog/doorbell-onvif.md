@@ -1,6 +1,7 @@
 ---
 title: My doorbell, UniFi Protect, and three wrong answers
 description: I've been getting a Reolink Wi-Fi doorbell to record properly in UniFi Protect since September. Here's what I blamed, what the measurements said, and what I run now.
+started: 2026-09-07
 published: 2026-12-30
 ---
 

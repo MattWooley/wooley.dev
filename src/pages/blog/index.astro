@@ -14,7 +14,10 @@ const posts = await getPosts();
       {
         posts.map(({ id, data }) => (
           <li>
-            <time datetime={data.published.toISOString().slice(0, 10)}>{formatDay(data.published)}</time>
+            <p class="posts__date">
+              {data.started && <>Started <time datetime={data.started.toISOString().slice(0, 10)}>{formatDay(data.started)}</time> · Posted </>}
+              <time datetime={data.published.toISOString().slice(0, 10)}>{formatDay(data.published)}</time>
+            </p>
             <h2><a href={`/blog/${id}/`}>{data.title}</a></h2>
             <p>{data.description}</p>
           </li>

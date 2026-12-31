@@ -1,6 +1,7 @@
 ---
 title: Asking Siri what my coding agents are up to
 description: I can hand work to coding agents from a locked iPhone. Getting there meant deleting the "are you sure?" step, and the benchmark numbers need a few warnings.
+started: 2026-11-24
 published: 2026-12-30
 ---
 

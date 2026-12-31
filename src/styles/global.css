@@ -606,7 +606,7 @@ img {
   padding-block: 1.5rem;
   border-top: 1px solid var(--border);
 }
-.posts time,
+.posts .posts__date,
 .post__date {
   color: var(--muted);
   font-size: 0.95rem;
