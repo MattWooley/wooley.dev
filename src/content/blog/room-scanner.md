@@ -1,6 +1,7 @@
 ---
 title: Measuring a room by walking around it
 description: An iPhone app and a graphics card at home turn a walk around a room into a floor plan. How accurate it is, and the rooms it gets wrong.
+started: 2026-12-27
 published: 2026-12-30
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: A toothpaste squeezer you can use with one hand
 description: Most tube squeezers need one hand for the tube and another for the key. I'm working on a 3D-printed one you pinch, and I'm on the third version.
+started: 2026-12-26
 published: 2026-12-30
 ---
 

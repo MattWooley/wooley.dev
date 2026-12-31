@@ -35,11 +35,13 @@ Create `src/content/blog/<slug>.md`. It publishes at `/blog/<slug>/` when it rea
 ---
 title: What the post is called
 description: One or two sentences for the blog index, search results and the feed.
-published: 2026-12-23
+started: 2026-12-22 # optional: when work on the project began
+published: 2026-12-23 # the day it's posted
 updated: 2026-12-30 # optional
 ---
 ```
 
+- The blog page is ordered by `started`, or by `published` for a post without one. The feed and search engines always get `published`.
 - The index, the RSS feed (`/blog/rss.xml`), the sitemap and the social card pick it up by themselves.
 - Images go in `src/assets/blog/<slug>/`. Link them with a relative path and Astro resizes them. Strip the metadata from screenshots first.
 - This repo and its branch previews are public, so a draft on a branch can be read by anyone who finds it.

@@ -1,6 +1,7 @@
 ---
 title: Putting a LAN-only Bambu P2S on my lock screen
 description: Taking a Bambu printer off the cloud costs you the Handy app. Here's how I got the live view, fault alerts and lock screen progress back with Home Assistant and a small push server, with numbers from four real prints.
+started: 2026-12-22
 published: 2026-12-23
 ---
 
