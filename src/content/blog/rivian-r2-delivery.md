@@ -25,7 +25,7 @@ Last checked December 30, 2026, in the evening. Rivian Insurance answered my que
 
 ## What happened
 
-**December 12 to 17.** Delivery was set for Saturday, December 19. We got six texts in six days about finishing the purchase. Four were automated reminders to do it by 3 PM on December 18 to keep the appointment. We chose insurance, signed and paid in full on that schedule.
+**December 12 to 17.** Delivery was set for Saturday, December 19. We got six texts in six days about finishing the purchase. Four were automated reminders to do it by 3 PM on December 18 to keep the appointment. We chose insurance and bought the vehicle on that schedule.
 
 **December 18.** I called that Friday to ask about picking the car up early and reached someone who had no information and no direct way to contact the Houston center. About 30 minutes later a woman from Rivian called back to say the car wouldn't be ready. I told her what a huge inconvenience that was. Her answer was "we're SOL."
 
