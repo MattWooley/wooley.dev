@@ -97,7 +97,7 @@ const blog = defineCollection({
     title: z.string(),
     /** Used on the blog page, in search results, in link previews and in the feed. */
     description: z.string(),
-    /** When work on the project began. Shown instead of `published`, and orders the blog page. `published` stays the real posting date. */
+    /** When work on the project began. Used instead of `published` everywhere: the site, its order, the feed and search metadata. */
     started: z.coerce.date().optional(),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),

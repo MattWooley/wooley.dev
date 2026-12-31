@@ -41,7 +41,7 @@ updated: 2026-12-30 # optional
 ---
 ```
 
-- The blog page is ordered by `started`, or by `published` for a post without one, and that's the date shown. The feed and search engines always get `published`.
+- The blog page is ordered by `started`, or by `published` for a post without one, and that's the date shown everywhere: the site, the feed and search engines.
 - The index, the RSS feed (`/blog/rss.xml`), the sitemap and the social card pick it up by themselves.
 - Images go in `src/assets/blog/<slug>/`. Link them with a relative path and Astro resizes them. Strip the metadata from screenshots first.
 - This repo and its branch previews are public, so a draft on a branch can be read by anyone who finds it.
